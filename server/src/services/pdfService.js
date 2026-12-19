@@ -34,7 +34,7 @@ function splitTextIntoChunks(text, chunkSize = CHUNK_SIZE, overlap = CHUNK_OVERL
 }
 
 export async function extractAndChunkPdf(buffer) {
-  const pdf = await getDocumentProxy(new Uint8Array(buffer));
+  const pdf = await getDocumentProxy(new Uint8Array(buffer), {verbosity: 0});
   const { totalPages, text: pageTexts } = await extractText(pdf, {
     mergePages: false,
   });
