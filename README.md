@@ -1,0 +1,2 @@
+
+SUPABASE_PUBLISHABLE_KEY = sb_publishable_XiWYmbMq7-zifl-T3TCdkA_4YolFVnV
