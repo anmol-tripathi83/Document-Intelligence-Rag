@@ -1,6 +1,9 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
+import multer from "multer";
+import documentRoutes from "./routes/documentRoutes.js";
+import chatRoutes from "./routes/chatRoutes.js";
 
 dotenv.config();
 
@@ -23,9 +26,19 @@ app.get("/api/health", (req, res) => {
   });
 });
 
+app.use("/api/documents", documentRoutes);
+app.use("/api/chat", chatRoutes);
+
 app.use((err, req, res, next) => {
+  if (err instanceof multer.MulterError) {
+    if (err.code === "LIMIT_FILE_SIZE") {
+      return res.status(400).json({ error: "PDF must be 10 MB or smaller." });
+    }
+    return res.status(400).json({ error: err.message });
+  }
+
   console.error("Unhandled server error:", err.message);
-  res.status(err.status || 500).json({
+  return res.status(err.status || 500).json({
     error: err.message || "Internal server error",
   });
 });
