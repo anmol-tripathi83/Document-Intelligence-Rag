@@ -9,6 +9,17 @@ A full-stack **Retrieval-Augmented Generation (RAG)** web application that lets 
 
 ---
 
+## Screenshots
+
+### 1. Grounded Q&A with Expandable Source Proof
+![Grounded Q&A with Source Citations](public/workspace-citations.png)
+
+### 2. Multi-Document Search Scope
+![Multi-PDF Search](public/multi-pdf-search.png)
+
+### 3. Authentication & 1-Click Demo Access
+![Login with Demo Access](public/auth-demo.png)
+
 ## Key Features
 
 - **Multi-User Authentication & Isolation:** Email/password authentication via Supabase Auth with PostgreSQL Row Level Security (RLS) so every user can only view, query, and delete their own documents.
