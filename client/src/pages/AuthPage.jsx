@@ -1,6 +1,9 @@
 import { useState } from "react";
-import { FileText, Loader2, AlertCircle } from "lucide-react";
+import { FileText, Loader2, AlertCircle, Sparkles } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+
+const DEMO_EMAIL = "demo@pdfintel.com";
+const DEMO_PASSWORD = "Demo@1234";
 
 export default function AuthPage() {
   const { signIn, signUp } = useAuth();
@@ -8,6 +11,7 @@ export default function AuthPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [demoLoading, setDemoLoading] = useState(false);
   const [error, setError] = useState("");
   const [info, setInfo] = useState("");
 
@@ -34,8 +38,21 @@ export default function AuthPage() {
     }
   };
 
+  const handleDemoLogin = async () => {
+    setError("");
+    setInfo("");
+    setDemoLoading(true);
+    try {
+      await signIn(DEMO_EMAIL, DEMO_PASSWORD);
+    } catch (err) {
+      setError(err.message || "Demo login failed. Please try again.");
+    } finally {
+      setDemoLoading(false);
+    }
+  };
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50 px-4">
+    <div className="min-h-screen flex items-center justify-center bg-slate-50 px-4 py-8">
       <div className="w-full max-w-md bg-white border border-slate-200 rounded-2xl shadow-sm p-8">
         <div className="flex items-center gap-3 mb-6">
           <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center">
@@ -51,10 +68,37 @@ export default function AuthPage() {
           </div>
         </div>
 
+        {/* One-Click Demo Access Box */}
+        <div className="mb-6 rounded-xl bg-indigo-50/70 border border-indigo-200 p-4">
+          <div className="flex items-center justify-between gap-2 mb-2">
+            <span className="text-xs font-semibold text-indigo-900 flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+              Quick Demo Access
+            </span>
+            <span className="text-[11px] text-indigo-600 font-medium">
+              Pre-loaded PDFs ready
+            </span>
+          </div>
+          <p className="text-xs text-slate-600 mb-3">
+            Email: <code className="font-semibold text-slate-800">{DEMO_EMAIL}</code>
+            <br />
+            Password: <code className="font-semibold text-slate-800">{DEMO_PASSWORD}</code>
+          </p>
+          <button
+            type="button"
+            disabled={demoLoading || submitting}
+            onClick={handleDemoLogin}
+            className="w-full flex items-center justify-center gap-2 rounded-lg bg-white hover:bg-indigo-100/70 border border-indigo-300 disabled:opacity-60 text-indigo-700 font-semibold py-2 text-xs transition cursor-pointer"
+          >
+            {demoLoading && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+            {demoLoading ? "Signing in to Demo..." : "Try Demo Account (1-Click)"}
+          </button>
+        </div>
+
         <h2 className="text-lg font-semibold text-slate-900 mb-1">
           {isSignUp ? "Create your account" : "Sign in to your workspace"}
         </h2>
-        <p className="text-sm text-slate-500 mb-6">
+        <p className="text-sm text-slate-500 mb-5">
           {isSignUp
             ? "Upload PDFs privately and ask questions with exact page proof."
             : "Access your uploaded PDFs and run grounded searches."}
@@ -105,7 +149,7 @@ export default function AuthPage() {
 
           <button
             type="submit"
-            disabled={submitting}
+            disabled={submitting || demoLoading}
             className="w-full flex items-center justify-center gap-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white font-medium py-2.5 text-sm transition cursor-pointer"
           >
             {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
